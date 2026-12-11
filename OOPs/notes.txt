@@ -1,0 +1,98 @@
+Class and object:
+- Create a class
+  class MyClass:
+    x=5
+- Create Object:
+  p1=MyClass()
+  print(p1.x)
+
+- class: Attributes - associated with value
+         Methods - functions
+
+
+__init__():
+- It is called automatically when an object is created.
+- It is ued to initialize object Attributes
+- self refers to the current object
+- It can take parameters
+- Every object gets its own instance of variables initialized through self
+
+Types of Data Members:
+- instance data member: declared using self. each object get its own copy
+- class data member: declared inside class but outside Methods. shared by all objects of the class
+- private data member: begins with double underscore(__). cannot be directly accessed outside class
+
+Getters and Setters in Python
+Getter:
+- A getter is a method used to access or read the value of a private data member.
+- It returns the value of a private variable.
+Setter:
+- A setter is a method used to modify or update the value of a private data member.
+- It assigns a new value to a private variable.
+Syntax
+Getter syntax:
+def get_data(self):    
+    return self.__data
+
+Setter syntax:
+def set_data(self, value):    
+    self.__data = value
+
+
+Constructor and Destructor
+- Constructor: __init__()
+- Destructor: __del__
+
+Types of Constructor - 
+1. Default Constructor
+2. Parameterized Constructor
+
+.> Constructor : __init__()
+  Destructor: __del__()
+.> Constructor: Object Creation
+   Destructor: Object Destructor
+
+
+@classmethod
+- It is a method that operates on class variables rather than instance variables.
+- It is a decorator that tells python that the variable is a class variable
+- it takes cls as an argument
+
+self                                     cls
+refers to current object.            refers to current class.
+used in instance variables.          used in class method.
+object required to call method.      can be called using class name.
+accesess instance variables.         accesess class variables.
+
+Property Methods
+- The @property decorator allows us to access a method like a variable (without using parentheses).
+
+Inheritance
+- It is a mechanism in which one class acquires the properties and methods of another class.
+- It promotes:- code reusability, reduced redundancy, easy maintenance.
+
+Types:-
+1. single inheritance:- child class inherits Attributes and methods from only one parent class
+2. multiple inheritance:- child class inherits the Attributes and methods from more than  one parent
+3. mutilevel inheritance:- child class inherits from a class which itself inherits from another class
+4. heirarchical inheritance:- multiple child classes inherits from one class
+5. hybrid inheritance:- combination of two inheritances.
+
+Method Resolution Order (MRO) 
+- is the exact sequence Python uses to search for methods and attributes across a class hierarchy. 
+- It is especially important in multiple inheritance when multiple parent classes define a method with the same
+- MRO decides the order in which Python searches for a method when multiple parent classes have the same method.
+Explanation:
+- Class C inherits from A and B.
+- Python first searches in C.
+- Then it searches in A, followed by B.
+- Since A has the show() method, it executes Class A's method.
+Syntax to check MRO:
+ClassName.mro()
+Remember: Python follows the MRO order from left to right in this example: C → A → B → object.
+
+super()
+Definition: super() is used to call a method of the next class in the MRO (Method Resolution Order).
+Remember:
+- super() calls the next class in the MRO, not necessarily the direct parent.
+- It is commonly used in inheritance to reuse parent-class methods.
